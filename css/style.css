@@ -1,0 +1,255 @@
+/* GROW — static landing page for favor.church/grow
+   Hand-built from Canva design DAHckEXn1Ws ("GROW Website") — design is
+   view-only, never edit it. Hero lockup + photos from the team's Drive folder. */
+
+.grow-page {
+  --gp-orange: #ed5b2a;
+  --gp-cream: #fcefe3;
+  --gp-black: #000000;
+  --gp-text: #1a1a1a;
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  margin: 0;
+  background: #fff;
+  color: var(--gp-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.grow-page * { box-sizing: border-box; }
+.grow-page img { max-width: 100%; }
+
+.grow-page .gp-container {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 48px;
+}
+
+/* condensed display headings (Anton) */
+.grow-page .gp-h-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.08;
+  margin: 0;
+}
+
+/* visually hidden (kept for semantics/SEO) */
+.grow-page .gp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- hero ---------- */
+
+.grow-page .gp-hero {
+  background: var(--gp-black);
+  min-height: clamp(420px, 74vh, 640px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+}
+
+/* official white lockup (tag + FOUNDATION. FREEDOM. PURPOSE.) on black */
+.grow-page .gp-lockup {
+  width: clamp(300px, 44vw, 660px);
+  height: auto;
+}
+
+/* ---------- intro ---------- */
+
+.grow-page .gp-intro {
+  background: #fff;
+  padding: clamp(48px, 7vw, 88px) 0;
+}
+
+.grow-page .gp-intro .gp-h-display {
+  font-size: clamp(30px, 3.2vw, 44px);
+  margin-bottom: 24px;
+}
+
+.grow-page .gp-intro p,
+.grow-page .gp-intro li {
+  font-size: 16px;
+  margin: 0 0 16px;
+  max-width: 900px;
+}
+
+.grow-page .gp-intro-know {
+  margin-top: 24px;
+}
+
+.grow-page .gp-intro ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
+/* ---------- tracks ---------- */
+
+.grow-page .gp-tracks {
+  background: var(--gp-black);
+  padding: clamp(48px, 6vw, 80px) 0 clamp(56px, 7vw, 96px);
+}
+
+.grow-page .gp-tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.grow-page .gp-card {
+  border-radius: 8px;
+  padding: 30px 28px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.grow-page .gp-card--foundations { background: var(--gp-cream); }
+.grow-page .gp-card--freedom { background: #ffffff; }
+.grow-page .gp-card--purpose { background: var(--gp-cream); }
+
+.grow-page .gp-card-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.05;
+  margin: 0 0 18px;
+}
+
+.grow-page .gp-card-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 2px;
+  margin-bottom: 20px;
+  background: #ddd;
+}
+
+.grow-page .gp-card-desc,
+.grow-page .gp-card-for {
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0 0 18px;
+}
+
+.grow-page .gp-card-date {
+  font-size: 15px;
+  color: var(--gp-orange);
+  margin: 0 0 22px;
+}
+
+.grow-page .gp-btn {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-align: center;
+  padding: 13px 34px;
+  border-radius: 6px;
+  transition: filter 0.15s ease;
+}
+
+.grow-page .gp-btn:hover { filter: brightness(0.92); }
+
+.grow-page .gp-btn--orange {
+  background: var(--gp-orange);
+  color: #fff;
+  margin-top: auto;
+}
+
+.grow-page .gp-btn--black {
+  background: var(--gp-black);
+  color: #fff;
+}
+
+/* ---------- discover ---------- */
+
+.grow-page .gp-discover {
+  background: #fff;
+  padding-top: clamp(48px, 7vw, 88px);
+  text-align: center;
+}
+
+.grow-page .gp-discover-title {
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+.grow-page .gp-discover-text {
+  font-size: 16px;
+  max-width: 920px;
+  margin: 0 auto 28px;
+}
+
+.grow-page .gp-discover-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 40 / 17;
+  object-fit: cover;
+  margin-top: clamp(36px, 5vw, 64px);
+  background: #ddd;
+}
+
+/* ---------- FAQ ---------- */
+
+.grow-page .gp-faq {
+  background: #fff;
+  padding: clamp(48px, 7vw, 88px) 0 clamp(64px, 8vw, 110px);
+}
+
+.grow-page .gp-faq .gp-h-display {
+  font-size: clamp(30px, 3.2vw, 44px);
+  margin-bottom: 28px;
+}
+
+.grow-page .gp-faq-list {
+  margin: 0;
+}
+
+.grow-page .gp-faq-item {
+  margin-bottom: 20px;
+  max-width: 1000px;
+}
+
+.grow-page .gp-faq-item dt {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.grow-page .gp-faq-item dd {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+  .grow-page .gp-container { padding-inline: 24px; }
+
+  .grow-page .gp-hero {
+    min-height: 0;
+    padding: 72px 24px;
+  }
+
+  .grow-page .gp-lockup { width: min(84vw, 520px); }
+
+  .grow-page .gp-tracks-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
