@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/chatbot.js" defer></script>
 </head>
 <body class="grow-page">
   <!-- CSS-only menu toggle (checkbox hack; no JavaScript) -->
@@ -298,5 +299,26 @@
       </nav>
     </div>
   </footer>
+  <!-- ASK GROW chatbot — answers grounded in this page (/grow) and courses info -->
+  <button class="gp-chat-fab" id="gp-chat-fab" aria-label="Chat with the GROW assistant">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.74.46 3.37 1.24 4.79L2 22l5.35-1.21A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm-3.5 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm3.5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm3.5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>
+  </button>
+  <section class="gp-chat" id="gp-chat" aria-label="Ask GROW — chat assistant">
+    <header class="gp-chat-head">
+      <div>
+        <div class="gp-chat-title">ASK GROW<span class="gp-chat-title-dot">.</span></div>
+        <div class="gp-chat-sub">GROW &amp; Courses · Favor Church Manila</div>
+      </div>
+      <button class="gp-chat-close" id="gp-chat-close" aria-label="Close chat">&#10005;</button>
+    </header>
+    <div class="gp-chat-body" id="gp-chat-body"></div>
+    <div class="gp-chat-chips" id="gp-chat-chips"></div>
+    <form class="gp-chat-inputrow" id="gp-chat-form" autocomplete="off">
+      <input id="gp-chat-input" type="text" placeholder="Ask about GROW or courses&hellip;" aria-label="Your question">
+      <button type="submit" aria-label="Send question">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </form>
+  </section>
 </body>
 </html>
