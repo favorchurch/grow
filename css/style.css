@@ -21,6 +21,8 @@
 .grow-page * { box-sizing: border-box; }
 .grow-page img { max-width: 100%; }
 
+html { scroll-behavior: smooth; }
+
 .grow-page .gp-container {
   max-width: 1180px;
   margin-inline: auto;
@@ -116,7 +118,7 @@
 }
 
 .grow-page .gp-card--foundations { background: var(--gp-cream); }
-.grow-page .gp-card--freedom { background: #ffffff; }
+.grow-page .gp-card--freedom { background: var(--gp-cream); }
 .grow-page .gp-card--purpose { background: var(--gp-cream); }
 
 .grow-page .gp-card-title {
@@ -252,4 +254,368 @@
     grid-template-columns: 1fr;
     gap: 24px;
   }
+}
+
+/* ---------- header (same layout as favor.church/mnl) ---------- */
+
+.grow-page .gp-menu-toggle { display: none; }
+
+.grow-page .gp-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--gp-black);
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(20px, 3vw, 44px);
+  height: 84px;
+}
+
+.grow-page .gp-header-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.grow-page .gp-header-logo img { height: 38px; width: auto; }
+
+.grow-page .gp-header-divider {
+  width: 1px;
+  height: 26px;
+  background: #4a4a4a;
+  margin: 0 clamp(14px, 2vw, 28px);
+}
+
+/* campus selector (MNL / BNE / SEL) */
+.grow-page .gp-campus { position: relative; }
+
+.grow-page .gp-campus summary {
+  list-style: none;
+  cursor: pointer;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.grow-page .gp-campus summary::-webkit-details-marker { display: none; }
+
+.grow-page .gp-caret {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+  transform: rotate(45deg) translateY(-2px);
+}
+
+.grow-page .gp-campus[open] .gp-caret { transform: rotate(225deg) translateY(-2px); }
+
+.grow-page .gp-campus-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  min-width: 130px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  z-index: 60;
+}
+
+.grow-page .gp-campus-menu a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+
+.grow-page .gp-campus-menu a:hover { background: #1d1d1d; }
+
+/* menu button */
+.grow-page .gp-menu-btn {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  user-select: none;
+}
+
+.grow-page .gp-burger {
+  position: relative;
+  width: 34px;
+  height: 16px;
+  display: inline-block;
+}
+
+.grow-page .gp-burger::before,
+.grow-page .gp-burger::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  height: 3px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+.grow-page .gp-burger::before { top: 0; width: 26px; }
+.grow-page .gp-burger::after { bottom: 0; width: 34px; }
+
+/* ---------- menu overlay (mirrors the mnl MENU panel) ---------- */
+
+.grow-page .gp-menu-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(420px, 100%);
+  background: #0b0b0b;
+  color: #fff;
+  z-index: 100;
+  padding: 22px 26px 40px;
+  overflow-y: auto;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.28s ease, visibility 0.28s;
+}
+
+.grow-page .gp-menu-toggle:checked ~ .gp-menu-panel {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.grow-page .gp-menu-close {
+  position: absolute;
+  top: 18px;
+  right: 26px;
+  font-size: 20px;
+  cursor: pointer;
+  color: #fff;
+  line-height: 1;
+  padding: 6px;
+}
+
+.grow-page .gp-menu-social {
+  display: flex;
+  justify-content: flex-end;
+  gap: 26px;
+  margin: 12px 0 26px;
+}
+
+.grow-page .gp-menu-social a,
+.grow-page .gp-footer-social a {
+  color: #fff;
+  display: inline-flex;
+}
+
+.grow-page .gp-menu-social svg,
+.grow-page .gp-footer-social svg { width: 22px; height: 22px; }
+
+.grow-page .gp-menu-social a:hover,
+.grow-page .gp-footer-social a:hover { color: var(--gp-orange); }
+
+.grow-page .gp-menu-cta {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  border-radius: 999px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.grow-page .gp-menu-cta--orange {
+  background: var(--gp-orange);
+  color: #fff;
+}
+
+.grow-page .gp-menu-cta--ghost {
+  border: 1.5px solid #fff;
+  color: #fff;
+}
+
+.grow-page .gp-menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 14px;
+  margin-top: 22px;
+}
+
+.grow-page .gp-menu-grid section {
+  background: #161616;
+  border-radius: 10px;
+  padding: 0 14px 12px;
+  overflow: hidden;
+}
+
+.grow-page .gp-menu-grid h4 {
+  background: #fff;
+  color: #111;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  border-radius: 999px;
+  padding: 7px 8px;
+  margin: 0 -14px 10px;
+}
+
+.grow-page .gp-menu-grid a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13.5px;
+  line-height: 1.45;
+  padding: 3.5px 0;
+}
+
+.grow-page .gp-menu-grid a:hover { color: var(--gp-orange); }
+
+/* ---------- footer (same layout as favor.church/mnl) ---------- */
+
+.grow-page .gp-footer {
+  position: relative;
+  background: var(--gp-black);
+  color: #fff;
+  padding: 150px 24px 40px;
+  margin-top: 0;
+}
+
+/* white V-notch at the top, merging with the white section above */
+.grow-page .gp-footer-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: min(46vw, 560px) solid transparent;
+  border-right: min(46vw, 560px) solid transparent;
+  border-top: 148px solid #fff;
+}
+
+.grow-page .gp-footer-logo {
+  display: block;
+  width: 72px;
+  height: auto;
+  margin: 0 auto 34px;
+}
+
+.grow-page .gp-footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  margin-bottom: 56px;
+}
+
+.grow-page .gp-footer-cols {
+  display: flex;
+  justify-content: center;
+  gap: clamp(28px, 5vw, 64px);
+  max-width: 900px;
+  margin: 0 auto 70px;
+}
+
+.grow-page .gp-footer-cols section { min-width: 130px; }
+
+.grow-page .gp-footer-cols h4 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0 0 10px;
+}
+
+.grow-page .gp-footer-cols a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.35;
+  padding: 2.5px 0;
+}
+
+.grow-page .gp-footer-cols a:hover { color: var(--gp-orange); }
+
+.grow-page .gp-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1250px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.grow-page .gp-footer-accredited {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.grow-page .gp-footer-accredited img { height: 34px; width: auto; }
+
+.grow-page .gp-footer-copy { font-size: 15px; }
+
+.grow-page .gp-footer-copy a { color: #fff; text-decoration: none; }
+.grow-page .gp-footer-copy a:hover { color: var(--gp-orange); }
+
+.grow-page .gp-footer-campuses { display: flex; align-items: center; }
+
+.grow-page .gp-footer-campuses a {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+  padding: 0 14px;
+}
+
+.grow-page .gp-footer-campuses a + a { border-left: 1px solid #fff; }
+.grow-page .gp-footer-campuses a:hover { color: var(--gp-orange); }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+  .grow-page .gp-container { padding-inline: 24px; }
+
+  .grow-page .gp-hero {
+    min-height: 0;
+    padding: 72px 24px;
+  }
+
+  .grow-page .gp-lockup { width: min(84vw, 520px); }
+
+  .grow-page .gp-tracks-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .grow-page .gp-header { height: 68px; }
+  .grow-page .gp-header-logo img { height: 30px; }
+  .grow-page .gp-menu-btn { font-size: 15px; gap: 10px; }
+  .grow-page .gp-burger { width: 28px; height: 13px; }
+  .grow-page .gp-burger::before { width: 20px; }
+  .grow-page .gp-burger::after { width: 28px; }
+
+  .grow-page .gp-footer { padding-top: 90px; }
+  .grow-page .gp-footer-notch { border-left: 70vw solid transparent; border-right: 70vw solid transparent; border-top-width: 90px; }
+  .grow-page .gp-footer-cols { flex-wrap: wrap; justify-content: flex-start; }
+  .grow-page .gp-footer-bottom { justify-content: center; text-align: center; }
 }
