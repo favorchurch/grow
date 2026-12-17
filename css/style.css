@@ -724,3 +724,109 @@ html { scroll-behavior: smooth; }
 
 /* breathing room under the headline now that the blurb is gone */
 .grow-page .gp-soon-actions { margin-top: 44px; }
+
+/* ---------- SEL (Favor Seoul) variants — coral accent #E27D60 ---------- */
+
+.grow-page .gp-accent { color: #e27d60; }
+
+.grow-page .gp-header--sel .gp-header-logo img { height: 44px; }
+
+.grow-page .gp-menu-cta--accent {
+  background: #e27d60;
+  color: #fff;
+}
+
+.grow-page .gp-menu-panel--sel .gp-menu-grid a:hover { color: #e27d60; }
+
+.grow-page .gp-btn--accent {
+  background: #e27d60;
+  color: #fff;
+}
+
+/* SEL footer: simple stacked layout, flat black */
+.grow-page .gp-footer--sel {
+  padding-top: clamp(56px, 7vw, 84px);
+  padding-bottom: 28px;
+  text-align: center;
+}
+
+.grow-page .gp-sel-gather h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 3.4vw, 46px);
+  letter-spacing: 0.02em;
+  margin: 0 0 6px;
+}
+
+.grow-page .gp-sel-gather p {
+  margin: 0 0 34px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #bdbdbd;
+}
+
+.grow-page .gp-sel-visit p {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: #cfcfcf;
+}
+
+.grow-page .gp-sel-visit a {
+  color: #e27d60;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.grow-page .gp-sel-visit a:hover { text-decoration: underline; }
+
+.grow-page .gp-sel-brandrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  margin: 48px auto 34px;
+}
+
+.grow-page .gp-sel-logo { width: 56px; height: auto; }
+
+.grow-page .gp-sel-global { margin-bottom: 26px; }
+
+.grow-page .gp-sel-global h5 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: #9a9a9a;
+  margin: 0 0 10px;
+}
+
+.grow-page .gp-sel-global-links {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+}
+
+.grow-page .gp-sel-global-links a {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-decoration: none;
+}
+
+.grow-page .gp-sel-global-links a:hover { color: #e27d60; }
+
+.grow-page .gp-sel-legal {
+  border-top: 1px solid #262626;
+  padding-top: 18px;
+  font-size: 12.5px;
+  color: #9a9a9a;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+}
+
+.grow-page .gp-sel-legal a { color: #bdbdbd; text-decoration: none; }
+.grow-page .gp-sel-legal a:hover { color: #e27d60; }
