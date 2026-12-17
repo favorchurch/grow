@@ -717,3 +717,10 @@ html { scroll-behavior: smooth; }
   .grow-page .gp-soon-lockup { margin-bottom: 36px; }
   .grow-page .gp-soon-motif { font-size: 11px; letter-spacing: 0.26em; }
 }
+
+/* flat footer variant: no white notch (for pages whose section above is black) */
+.grow-page .gp-footer--flat { padding-top: clamp(56px, 7vw, 88px); }
+.grow-page .gp-footer--flat .gp-footer-notch { display: none; }
+
+/* breathing room under the headline now that the blurb is gone */
+.grow-page .gp-soon-actions { margin-top: 44px; }
