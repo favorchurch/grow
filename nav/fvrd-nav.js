@@ -81,9 +81,9 @@
     ['Email', 'mailto:info@favor.church', 'M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5.02-8-5.02V6l8 5 8-5v2.24z'],
   ];
 
-  const CHEV = '<svg class="fvrd-campus__chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
-  const CHECK = '<svg class="fvrd-campus__check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
-  const BURGER = '<svg viewBox="0 0 497.4 280.6" fill="#FFFFFF" aria-hidden="true"><path d="M30.5,0.5h436.4c16.6,0,30,13.4,30,30v21.6c0,16.6-13.4,30-30,30H30.5c-16.6,0-30-13.4-30-30V30.5 C0.5,13.9,13.9,0.5,30.5,0.5z"/><path d="M186.8,198.5h280.1c16.6,0,30,13.4,30,30v21.6c0,16.6-13.4,30-30,30H186.8c-16.6,0-30-13.4-30-30v-21.6 C156.8,211.9,170.2,198.5,186.8,198.5z"/></svg>';
+  const CHEV = '<svg class="fvrd-campus__chev" width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+  const CHECK = '<svg class="fvrd-campus__check" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+  const BURGER = '<svg width="50" height="28" viewBox="0 0 497.4 280.6" fill="#FFFFFF" aria-hidden="true"><path d="M30.5,0.5h436.4c16.6,0,30,13.4,30,30v21.6c0,16.6-13.4,30-30,30H30.5c-16.6,0-30-13.4-30-30V30.5 C0.5,13.9,13.9,0.5,30.5,0.5z"/><path d="M186.8,198.5h280.1c16.6,0,30,13.4,30,30v21.6c0,16.6-13.4,30-30,30H186.8c-16.6,0-30-13.4-30-30v-21.6 C156.8,211.9,170.2,198.5,186.8,198.5z"/></svg>';
 
   const CSS = `
 .fvrd-nav, .fvrd-menu, #fvrd-campus { font-family: "Inter", 'Helvetica Neue', 'Lato', Helvetica, Arial, Sans-serif; }
@@ -242,7 +242,7 @@
 
   function buildMenu() {
     const socials = SOCIALS.map(([label, href, path]) =>
-      `<a href="${esc(href)}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} aria-label="${label}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${path}"/></svg></a>`
+      `<a href="${esc(href)}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} aria-label="${label}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${path}"/></svg></a>`
     ).join('\n      ');
     const cards = MENU.map((sec) =>
       `<section><h4>${sec.title}</h4>${sec.links.map(([t, href]) => `<a href="${esc(href)}"${href.startsWith('http') && !href.includes('favor.church') ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`).join('')}</section>`
