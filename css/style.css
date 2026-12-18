@@ -256,7 +256,7 @@ html { scroll-behavior: smooth; }
   }
 }
 
-/* ---------- header (same layout as favor.church/mnl) ---------- */
+/* ---------- header — 1:1 favor.church/mnl navbar (template #15660) ---------- */
 
 .grow-page .gp-menu-toggle { display: none; }
 
@@ -264,11 +264,18 @@ html { scroll-behavior: smooth; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--gp-black);
+  background: #000;
   display: flex;
   align-items: center;
-  padding: 0 clamp(20px, 3vw, 44px);
-  height: 84px;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 12px clamp(24px, 3.5vw, 52px) 10px;
+}
+
+.grow-page .gp-header-brand {
+  position: relative; /* anchors the campus pill on mobile (left:100%) */
+  display: flex;
+  align-items: center;
 }
 
 .grow-page .gp-header-logo {
@@ -277,102 +284,55 @@ html { scroll-behavior: smooth; }
   text-decoration: none;
 }
 
-.grow-page .gp-header-logo img { height: 38px; width: auto; }
+.grow-page .gp-header-logo img { height: 50px; width: auto; }
 
-.grow-page .gp-header-divider {
-  width: 1px;
-  height: 26px;
-  background: #4a4a4a;
-  margin: 0 clamp(14px, 2vw, 28px);
+/* campus dropdown — fvrd-campus styles copied verbatim from favor.church/mnl */
+#fvrd-campus{position:relative;display:inline-flex!important;align-items:center;margin-left:16px;padding-left:16px;border-left:1px solid rgba(255,255,255,.28);vertical-align:middle;white-space:nowrap;font-family:inherit}
+#fvrd-campus .fvrd-campus__btn{display:inline-flex!important;align-items:center;gap:7px!important;background:none!important;border:0!important;padding:6px 2px!important;cursor:pointer!important;color:#fff!important;font-size:12px!important;font-weight:600!important;letter-spacing:.09em!important;line-height:1!important;text-transform:uppercase!important;font-family:inherit!important;-webkit-tap-highlight-color:transparent}
+#fvrd-campus .fvrd-campus__btn:hover .fvrd-campus__code{opacity:.8}
+#fvrd-campus .fvrd-campus__chev{width:9px;height:9px;flex:none;color:#fff!important;transition:transform .2s ease;opacity:.9}
+#fvrd-campus.is-open .fvrd-campus__chev{transform:rotate(180deg)}
+#fvrd-campus .fvrd-campus__menu{position:absolute;top:calc(100% + 10px);left:-8px;min-width:158px;padding:8px;background:#fff!important;border-radius:16px;box-shadow:0 14px 36px rgba(0,0,0,.2),0 3px 10px rgba(0,0,0,.1);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:99999}
+#fvrd-campus.is-open .fvrd-campus__menu{opacity:1;visibility:visible;transform:translateY(0)}
+#fvrd-campus .fvrd-campus__opt{display:flex!important;align-items:center;justify-content:space-between;gap:16px;padding:11px 13px!important;border-radius:10px;color:#1a1a1a!important;font-size:12px!important;font-weight:600!important;letter-spacing:.09em!important;text-transform:uppercase!important;text-decoration:none!important;font-family:inherit!important;line-height:1!important;background:none!important;transition:background .15s ease}
+#fvrd-campus .fvrd-campus__opt:hover{background:#f5f1eb!important}
+#fvrd-campus .fvrd-campus__opt.is-selected{background:#fceee3!important}
+#fvrd-campus .fvrd-campus__check{width:14px;height:14px;flex:none;color:#f05a28!important;opacity:0}
+#fvrd-campus .fvrd-campus__opt.is-selected .fvrd-campus__check{opacity:1}
+@media (max-width:767px){
+  #fvrd-campus .fvrd-campus__btn{font-size:11px!important;gap:5px!important}
+  #fvrd-campus[data-mounted="1"]{position:absolute!important;left:100%;top:50%!important;transform:translateY(-50%)!important;margin-left:10px!important;padding-left:10px!important}
 }
 
-/* campus selector (MNL / BNE / SEL) */
-.grow-page .gp-campus { position: relative; }
-
-.grow-page .gp-campus summary {
-  list-style: none;
-  cursor: pointer;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+.grow-page .gp-header-menu {
   display: flex;
   align-items: center;
-  gap: 8px;
-  user-select: none;
+  justify-content: flex-end;
+  gap: 18px; /* let MENU and the burger breathe instead of touching */
 }
 
-.grow-page .gp-campus summary::-webkit-details-marker { display: none; }
-
-.grow-page .gp-caret {
-  width: 7px;
-  height: 7px;
-  border-right: 1.5px solid #fff;
-  border-bottom: 1.5px solid #fff;
-  transform: rotate(45deg) translateY(-2px);
-}
-
-.grow-page .gp-campus[open] .gp-caret { transform: rotate(225deg) translateY(-2px); }
-
-.grow-page .gp-campus-menu {
-  position: absolute;
-  top: calc(100% + 14px);
-  left: 0;
-  background: #0f0f0f;
-  border: 1px solid #2a2a2a;
-  border-radius: 8px;
-  min-width: 130px;
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  z-index: 60;
-}
-
-.grow-page .gp-campus-menu a {
-  color: #fff;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  padding: 10px 14px;
-  border-radius: 6px;
-}
-
-.grow-page .gp-campus-menu a:hover { background: #1d1d1d; }
-
-/* menu button */
 .grow-page .gp-menu-btn {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 14px;
   color: #fff;
-  font-size: 17px;
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  line-height: 1.3em;
+  letter-spacing: -0.8px;
   cursor: pointer;
   user-select: none;
 }
 
-.grow-page .gp-burger {
-  position: relative;
-  width: 34px;
-  height: 16px;
-  display: inline-block;
+.grow-page .gp-menu-burger {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 2px 0 0; /* optical centring against the MENU cap height */
 }
 
-.grow-page .gp-burger::before,
-.grow-page .gp-burger::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  height: 3px;
-  background: #fff;
-  border-radius: 2px;
+.grow-page .gp-menu-burger svg {
+  display: block;
+  height: 32px;
+  width: auto;
 }
-
-.grow-page .gp-burger::before { top: 0; width: 26px; }
-.grow-page .gp-burger::after { bottom: 0; width: 34px; }
 
 /* ---------- menu overlay (mirrors the mnl MENU panel) ---------- */
 
@@ -484,17 +444,17 @@ html { scroll-behavior: smooth; }
 
 .grow-page .gp-menu-grid a:hover { color: var(--gp-orange); }
 
-/* ---------- footer (same layout as favor.church/mnl) ---------- */
+/* ---------- footer — 1:1 favor.church/mnl footer (template #3553) ---------- */
 
 .grow-page .gp-footer {
-  /* one variable drives both the notch height and the padding, so the logo
-     always clears the apex */
+  /* one variable drives both the notch height and the brand-row padding,
+     so the logo always clears the apex */
   --notch-h: clamp(90px, 14.8vw, 148px);
   position: relative;
-  background: var(--gp-black);
+  background: #000;
   color: #fff;
-  padding: calc(var(--notch-h) + 48px) 24px 56px;
-  margin-top: 0;
+  font-family: "Inter", 'Helvetica Neue', 'Lato', Helvetica, Arial, Sans-serif;
+  padding-bottom: 50px;
 }
 
 /* white V-notch at the top, merging with the white section above —
@@ -516,67 +476,122 @@ html { scroll-behavior: smooth; }
 
 .grow-page .gp-footer-notch path { fill: #fff; }
 
-.grow-page .gp-footer-logo {
-  display: block;
-  width: 88px;
-  height: auto;
-  margin: 0 auto 34px;
+/* brand row — cropped diamond logo, 60px, centered under the notch */
+.grow-page .gp-footer-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: calc(var(--notch-h) + 48px);
 }
 
+.grow-page .gp-footer-brand a { display: block; }
+
+.grow-page .gp-footer-brand img {
+  display: block;
+  width: 60px;
+  height: auto;
+}
+
+/* social row — 25px icons, Elementor cell padding + a gap that matches the
+   source's icon rhythm */
 .grow-page .gp-footer-social {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 56px;
-  margin-bottom: 64px;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.grow-page .gp-footer-social a {
+  color: #fff;
+  display: inline-flex;
+  padding: 0.5em;
 }
 
 /* footer icons are larger than the ones in the burger menu, which shares
    these selectors — override here so the menu keeps its 22px */
-.grow-page .gp-footer-social svg { width: 28px; height: 28px; }
+.grow-page .gp-footer-social svg { width: 25px; height: 25px; }
 
-.grow-page .gp-footer-social svg.gp-icon-kumu {
-  width: 30px;
-  height: auto; /* wide wordmark, keep aspect ratio */
-}
+.grow-page .gp-footer-social a:hover { color: #fff; }
 
-/* near full-bleed hairline above the legal row, like the source footer */
-.grow-page .gp-footer-divider {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.25);
-  margin: 0 -16px 60px;
-}
-
-.grow-page .gp-footer-bottom {
+/* link columns — boxed 768px, spread evenly (e85edc9) */
+.grow-page .gp-footer-cols {
   display: flex;
+  justify-content: space-evenly;
+  max-width: 768px;
+  margin: 42px auto 0;
+}
+
+.grow-page .gp-footer-cols h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -1px;
+  line-height: 1em;
+  color: #fff;
+  margin: 0 0 12px;
+}
+
+.grow-page .gp-footer-cols a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2em;
+  letter-spacing: -1px;
+  padding: 2.5px 0;
+}
+
+.grow-page .gp-footer-cols a:hover { color: #FFB428; }
+
+/* legal row — three-cell grid keeps the copyright truly centred while the
+   accredited and campus cells hug the content edges (5710590) */
+.grow-page .gp-footer-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 20px;
   max-width: 1250px;
-  margin: 0 auto;
-  flex-wrap: wrap;
+  margin: 48px auto 0;
+  padding-top: 25px;
 }
 
-.grow-page .gp-footer-copy { font-size: 15px; }
+.grow-page .gp-footer-accredited {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #F7F7F7;
+}
+
+.grow-page .gp-footer-accredited img { width: 182px; height: auto; }
+
+.grow-page .gp-footer-copy { font-size: 14px; color: #fff; }
 
 .grow-page .gp-footer-copy a { color: #fff; text-decoration: none; }
-.grow-page .gp-footer-copy a:hover { color: var(--gp-orange); }
+.grow-page .gp-footer-copy a:hover { color: #FFB428; }
 
-.grow-page .gp-footer-campuses { display: flex; align-items: center; }
-
-.grow-page .gp-footer-campuses a {
-  color: #fff;
-  font-size: 17px;
+/* campus tabs — textlinkdk: white text, 3px white underline */
+.grow-page .gp-footer-campuses {
+  justify-self: end;
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-decoration: underline;
-  text-underline-offset: 5px;
-  text-decoration-thickness: 1.5px;
-  padding: 0 14px;
+  letter-spacing: 0.5px;
+  color: #E6DCD0;
 }
 
-.grow-page .gp-footer-campuses a + a { border-left: 1px solid #fff; }
-.grow-page .gp-footer-campuses a:hover { color: var(--gp-orange); }
+.textlinkdk a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 3px solid #fff;
+}
+
+.textlinkdk a:hover {
+  color: #ffb428 !important;
+  border-bottom-color: #ffb428;
+}
 
 /* ---------- responsive ---------- */
 
@@ -595,19 +610,27 @@ html { scroll-behavior: smooth; }
     gap: 24px;
   }
 
-  .grow-page .gp-header { height: 68px; }
-  .grow-page .gp-header-logo img { height: 30px; }
-  .grow-page .gp-menu-btn { font-size: 15px; gap: 10px; }
-  .grow-page .gp-burger { width: 28px; height: 13px; }
-  .grow-page .gp-burger::before { width: 20px; }
-  .grow-page .gp-burger::after { width: 28px; }
+  .grow-page .gp-header { min-height: 58px; }
+  .grow-page .gp-header-logo img { height: 42px; }
+  .grow-page .gp-menu-btn { font-size: 1.125rem; letter-spacing: -0.3px; }
+  .grow-page .gp-menu-burger svg { height: 28px; }
 
   .grow-page .gp-footer { --notch-h: clamp(64px, 18vw, 90px); }
-  .grow-page .gp-footer-social { gap: 28px; margin-bottom: 48px; }
-  .grow-page .gp-footer-social svg { width: 22px; height: 22px; }
-  .grow-page .gp-footer-social svg.gp-icon-kumu { width: 24px; }
-  .grow-page .gp-footer-divider { margin: 0 0 44px; }
-  .grow-page .gp-footer-bottom { justify-content: center; text-align: center; }
+  .grow-page .gp-footer-cols { flex-wrap: wrap; justify-content: flex-start; row-gap: 28px; }
+  .grow-page .gp-footer-cols section { width: 49%; }
+  .grow-page .gp-footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* live site stacks the footer social icons in one column on phones */
+  .grow-page .gp-footer-social { flex-direction: column; }
+  .grow-page .gp-footer-cols { padding-left: 10%; padding-right: 5%; }
 }
 
 /* ---------- coming soon (GROW at SEL) ---------- */
@@ -780,6 +803,22 @@ html { scroll-behavior: smooth; }
 }
 
 .grow-page .gp-sel-logo { width: 56px; height: auto; }
+
+/* sel.html keeps the original campus-tab look — the Manila footer's campus
+   tabs switched to the mnl textlinkdk style */
+.grow-page .gp-sel-brandrow .gp-footer-campuses a {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+  padding: 0 14px;
+}
+
+.grow-page .gp-sel-brandrow .gp-footer-campuses a + a { border-left: 1px solid #fff; }
+.grow-page .gp-sel-brandrow .gp-footer-campuses a:hover { color: var(--gp-orange); }
 
 .grow-page .gp-sel-global { margin-bottom: 26px; }
 
