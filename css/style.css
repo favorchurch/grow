@@ -628,8 +628,8 @@ html { scroll-behavior: smooth; }
 }
 
 @media (max-width: 767px) {
-  /* live site stacks the footer social icons in one column on phones */
-  .grow-page .gp-footer-social { flex-direction: column; }
+  /* keep the social icons on one horizontal row on phones */
+  .grow-page .gp-footer-social { flex-wrap: wrap; row-gap: 10px; }
   .grow-page .gp-footer-cols { padding-left: 10%; padding-right: 5%; }
 }
 
