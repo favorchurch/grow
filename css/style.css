@@ -330,7 +330,7 @@ html { scroll-behavior: smooth; }
 
 .grow-page .gp-menu-burger svg {
   display: block;
-  height: 32px;
+  height: 28px;
   width: auto;
 }
 
@@ -613,7 +613,7 @@ html { scroll-behavior: smooth; }
   .grow-page .gp-header { min-height: 58px; }
   .grow-page .gp-header-logo img { height: 42px; }
   .grow-page .gp-menu-btn { font-size: 1.125rem; letter-spacing: -0.3px; }
-  .grow-page .gp-menu-burger svg { height: 28px; }
+  .grow-page .gp-menu-burger svg { height: 24px; }
 
   .grow-page .gp-footer { --notch-h: clamp(64px, 18vw, 90px); }
   .grow-page .gp-footer-cols { flex-wrap: wrap; justify-content: flex-start; row-gap: 28px; }
