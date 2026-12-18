@@ -355,10 +355,12 @@ html { scroll-behavior: smooth; }
   visibility: visible;
 }
 
+/* close sits top-LEFT, opposite the right-aligned social row — at
+   top-right it landed directly on top of the envelope icon */
 .grow-page .gp-menu-close {
   position: absolute;
-  top: 18px;
-  right: 26px;
+  top: 29px;
+  left: 26px;
   font-size: 20px;
   cursor: pointer;
   color: #fff;

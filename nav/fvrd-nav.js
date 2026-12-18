@@ -104,7 +104,11 @@
 .fvrd-nav__logo { display: flex; align-items: center; text-decoration: none; }
 .fvrd-nav__logo img { height: 50px; width: auto; }
 .fvrd-nav__menu-cluster { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
+/* <button> elements: strip browser-default chrome and inherit the page font */
 .fvrd-nav__menu-btn {
+  background: none;
+  border: 0;
+  font-family: inherit;
   color: #fff;
   font-size: 1.25rem;
   font-weight: 700;
@@ -112,8 +116,9 @@
   letter-spacing: -0.8px;
   cursor: pointer;
   user-select: none;
+  padding: 0;
 }
-.fvrd-nav__burger { display: inline-flex; align-items: center; cursor: pointer; padding: 2px 0 0; }
+.fvrd-nav__burger { display: inline-flex; align-items: center; cursor: pointer; padding: 2px 0 0; background: none; border: 0; }
 .fvrd-nav__burger svg { display: block; height: 28px; width: auto; }
 
 /* campus dropdown — fvrd-campus styles from favor.church/mnl */
@@ -149,10 +154,13 @@
   transition: transform 0.28s ease, visibility 0.28s;
 }
 .fvrd-menu.is-open { transform: translateX(0); visibility: visible; }
+/* close sits top-LEFT, on the opposite side from the right-aligned social
+   row — at top-right it landed directly on top of the envelope icon */
 .fvrd-menu__close {
   position: absolute;
-  top: 18px;
-  right: 26px;
+  top: 29px;
+  left: 26px;
+  font-family: inherit;
   font-size: 20px;
   cursor: pointer;
   color: #fff;
