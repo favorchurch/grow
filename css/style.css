@@ -286,24 +286,6 @@ html { scroll-behavior: smooth; }
 
 .grow-page .gp-header-logo img { height: 50px; width: auto; }
 
-/* campus dropdown — fvrd-campus styles copied verbatim from favor.church/mnl */
-#fvrd-campus{position:relative;display:inline-flex!important;align-items:center;margin-left:16px;padding-left:16px;border-left:1px solid rgba(255,255,255,.28);vertical-align:middle;white-space:nowrap;font-family:inherit}
-#fvrd-campus .fvrd-campus__btn{display:inline-flex!important;align-items:center;gap:7px!important;background:none!important;border:0!important;padding:6px 2px!important;cursor:pointer!important;color:#fff!important;font-size:12px!important;font-weight:600!important;letter-spacing:.09em!important;line-height:1!important;text-transform:uppercase!important;font-family:inherit!important;-webkit-tap-highlight-color:transparent}
-#fvrd-campus .fvrd-campus__btn:hover .fvrd-campus__code{opacity:.8}
-#fvrd-campus .fvrd-campus__chev{width:9px;height:9px;flex:none;color:#fff!important;transition:transform .2s ease;opacity:.9}
-#fvrd-campus.is-open .fvrd-campus__chev{transform:rotate(180deg)}
-#fvrd-campus .fvrd-campus__menu{position:absolute;top:calc(100% + 10px);left:-8px;min-width:158px;padding:8px;background:#fff!important;border-radius:16px;box-shadow:0 14px 36px rgba(0,0,0,.2),0 3px 10px rgba(0,0,0,.1);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:99999}
-#fvrd-campus.is-open .fvrd-campus__menu{opacity:1;visibility:visible;transform:translateY(0)}
-#fvrd-campus .fvrd-campus__opt{display:flex!important;align-items:center;justify-content:space-between;gap:16px;padding:11px 13px!important;border-radius:10px;color:#1a1a1a!important;font-size:12px!important;font-weight:600!important;letter-spacing:.09em!important;text-transform:uppercase!important;text-decoration:none!important;font-family:inherit!important;line-height:1!important;background:none!important;transition:background .15s ease}
-#fvrd-campus .fvrd-campus__opt:hover{background:#f5f1eb!important}
-#fvrd-campus .fvrd-campus__opt.is-selected{background:#fceee3!important}
-#fvrd-campus .fvrd-campus__check{width:14px;height:14px;flex:none;color:#f05a28!important;opacity:0}
-#fvrd-campus .fvrd-campus__opt.is-selected .fvrd-campus__check{opacity:1}
-@media (max-width:767px){
-  #fvrd-campus .fvrd-campus__btn{font-size:11px!important;gap:5px!important}
-  #fvrd-campus[data-mounted="1"]{position:absolute!important;left:100%;top:50%!important;transform:translateY(-50%)!important;margin-left:10px!important;padding-left:10px!important}
-}
-
 .grow-page .gp-header-menu {
   display: flex;
   align-items: center;

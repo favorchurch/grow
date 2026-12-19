@@ -11,9 +11,10 @@
  *   <script src="https://<template-host>/nav/fvrd-nav.js" defer></script>
  *
  * Same-repo pages may use the relative path "nav/fvrd-nav.js".
- * data-campus: MNL (default) | QC | BNE | SEL — sets the pill code and which
- * campus option is marked selected. The logo always loads from this script's
- * own origin, so host pages need no assets of their own.
+ * data-campus: MNL (default) | QC | BNE | SEL — sets the pill code and the
+ * logo link. The dropdown lists only the campuses that have a GROW page.
+ * The logo always loads from this script's own origin, so host pages need no
+ * assets of their own.
  */
 (() => {
   'use strict';
@@ -22,9 +23,11 @@
   if (!me) return; // must be loaded as a <script src> tag
   const BASE = new URL('.', me.src);
 
+  // grow: false marks a campus without a GROW page — still a valid
+  // data-campus, but not offered in the dropdown
   const CAMPUSES = [
     { code: 'MNL', label: 'MANILA', href: 'https://favor.church/mnl' },
-    { code: 'QC', label: 'QUEZON CITY', href: 'https://favor.church/qc' },
+    { code: 'QC', label: 'QUEZON CITY', href: 'https://favor.church/qc', grow: false },
     { code: 'BNE', label: 'BRISBANE', href: 'https://favor.church/bne/grow' },
     { code: 'SEL', label: 'SEOUL', href: 'https://favor.church/grow/sel' },
   ];
@@ -81,8 +84,6 @@
     ['Email', 'mailto:info@favor.church', 'M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5.02-8-5.02V6l8 5 8-5v2.24z'],
   ];
 
-  const CHEV = '<svg class="fvrd-campus__chev" width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
-  const CHECK = '<svg class="fvrd-campus__check" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
   const BURGER = '<svg width="50" height="28" viewBox="0 0 497.4 280.6" fill="#FFFFFF" aria-hidden="true"><path d="M30.5,0.5h436.4c16.6,0,30,13.4,30,30v21.6c0,16.6-13.4,30-30,30H30.5c-16.6,0-30-13.4-30-30V30.5 C0.5,13.9,13.9,0.5,30.5,0.5z"/><path d="M186.8,198.5h280.1c16.6,0,30,13.4,30,30v21.6c0,16.6-13.4,30-30,30H186.8c-16.6,0-30-13.4-30-30v-21.6 C156.8,211.9,170.2,198.5,186.8,198.5z"/></svg>';
 
   const CSS = `
@@ -121,22 +122,30 @@
 .fvrd-nav__burger { display: inline-flex; align-items: center; cursor: pointer; padding: 2px 0 0; background: none; border: 0; }
 .fvrd-nav__burger svg { display: block; height: 28px; width: auto; }
 
-/* campus dropdown — fvrd-campus styles from favor.church/mnl */
+/* campus dropdown — the GROW campus switcher, copied from the header of
+   sel.grow.favor.church (.gp-campus in favorchurch/grow-sel css/style.css);
+   keep the two in sync */
 #fvrd-campus{position:relative;display:inline-flex!important;align-items:center;margin-left:16px;padding-left:16px;border-left:1px solid rgba(255,255,255,.28);vertical-align:middle;white-space:nowrap;font-family:inherit}
-#fvrd-campus .fvrd-campus__btn{display:inline-flex!important;align-items:center;gap:7px!important;background:none!important;border:0!important;padding:6px 2px!important;cursor:pointer!important;color:#fff!important;font-size:12px!important;font-weight:600!important;letter-spacing:.09em!important;line-height:1!important;text-transform:uppercase!important;font-family:inherit!important;-webkit-tap-highlight-color:transparent}
-#fvrd-campus .fvrd-campus__btn:hover .fvrd-campus__code{opacity:.8}
-#fvrd-campus .fvrd-campus__chev{width:9px;height:9px;flex:none;color:#fff!important;transition:transform .2s ease;opacity:.9}
-#fvrd-campus.is-open .fvrd-campus__chev{transform:rotate(180deg)}
-#fvrd-campus .fvrd-campus__menu{position:absolute;top:calc(100% + 10px);left:-8px;min-width:158px;padding:8px;background:#fff!important;border-radius:16px;box-shadow:0 14px 36px rgba(0,0,0,.2),0 3px 10px rgba(0,0,0,.1);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:99999}
-#fvrd-campus.is-open .fvrd-campus__menu{opacity:1;visibility:visible;transform:translateY(0)}
-#fvrd-campus .fvrd-campus__opt{display:flex!important;align-items:center;justify-content:space-between;gap:16px;padding:11px 13px!important;border-radius:10px;color:#1a1a1a!important;font-size:12px!important;font-weight:600!important;letter-spacing:.09em!important;text-transform:uppercase!important;text-decoration:none!important;font-family:inherit!important;line-height:1!important;background:none!important;transition:background .15s ease}
-#fvrd-campus .fvrd-campus__opt:hover{background:#f5f1eb!important}
-#fvrd-campus .fvrd-campus__opt.is-selected{background:#fceee3!important}
-#fvrd-campus .fvrd-campus__check{width:14px;height:14px;flex:none;color:#f05a28!important;opacity:0}
-#fvrd-campus .fvrd-campus__opt.is-selected .fvrd-campus__check{opacity:1}
+#fvrd-campus .fvrd-campus__btn{display:inline-flex!important;align-items:center;gap:8px!important;background:none!important;border:0!important;padding:0!important;cursor:pointer!important;color:#fff!important;font-size:13px!important;font-weight:700!important;letter-spacing:.12em!important;line-height:inherit!important;font-family:inherit!important;user-select:none;-webkit-tap-highlight-color:transparent}
+#fvrd-campus .fvrd-campus__chev{width:7px;height:7px;flex:none;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(45deg) translateY(-2px)}
+#fvrd-campus.is-open .fvrd-campus__chev{transform:rotate(225deg) translateY(-2px)}
+/* left = the divider's padding-left, so the box's edge lines up with the tab text */
+#fvrd-campus .fvrd-campus__menu{position:absolute;top:calc(100% + 14px);left:16px;display:none;flex-direction:column;min-width:130px;padding:6px;background:#0f0f0f;border:1px solid #2a2a2a;border-radius:8px;z-index:99999}
+#fvrd-campus.is-open .fvrd-campus__menu{display:flex}
+#fvrd-campus .fvrd-campus__opt{display:block!important;padding:10px 14px!important;border-radius:6px;color:#fff!important;font-size:13px!important;font-weight:700!important;letter-spacing:.12em!important;line-height:inherit!important;text-decoration:none!important;font-family:inherit!important}
+#fvrd-campus .fvrd-campus__opt:hover{background:#1d1d1d!important}
 @media (max-width:767px){
-  #fvrd-campus .fvrd-campus__btn{font-size:11px!important;gap:5px!important}
-  #fvrd-campus[data-mounted="1"]{position:absolute!important;left:100%;top:50%!important;transform:translateY(-50%)!important;margin-left:10px!important;padding-left:10px!important}
+  #fvrd-campus{margin-left:10px!important;padding-left:10px!important}
+  #fvrd-campus .fvrd-campus__menu{left:10px}
+}
+/* below 400px there is no longer room for logo + tab + MENU side by side:
+   keep 12px between the tab and MENU and let the logo give way — it only
+   shrinks by as much as is missing (not at all from 383px up) */
+@media (max-width:399px){
+  .fvrd-nav{gap:12px}
+  .fvrd-nav__brand{min-width:0}
+  .fvrd-nav__logo{min-width:0}
+  .fvrd-nav__logo img{min-width:0;object-fit:contain}
 }
 
 /* ---------- menu panel (favor.church/mnl popup #15655) ---------- */
@@ -222,8 +231,8 @@
 
   function buildHeader(campusCode) {
     const current = CAMPUSES.find((c) => c.code === campusCode) || CAMPUSES[0];
-    const opts = CAMPUSES.map((c) =>
-      `<a class="fvrd-campus__opt${c.code === current.code ? ' is-selected' : ''}" role="option" aria-selected="${c.code === current.code}" href="${c.href}"><span>${c.label}</span>${CHECK}</a>`
+    const opts = CAMPUSES.filter((c) => c.grow !== false).map((c) =>
+      `<a class="fvrd-campus__opt" role="option" aria-selected="${c.code === current.code}" href="${c.href}">${c.code}</a>`
     ).join('\n          ');
     return `
 <header class="fvrd-nav">
@@ -231,10 +240,10 @@
     <a class="fvrd-nav__logo" href="${current.href}">
       <img src="${new URL('assets/logo-manila-white.png', BASE)}" alt="Favor ${current.label.charAt(0) + current.label.slice(1).toLowerCase()} web logo" width="989" height="300">
     </a>
-    <div id="fvrd-campus" class="fvrd-campus" data-campus="${current.code}" data-mounted="1">
+    <div id="fvrd-campus" class="fvrd-campus" data-campus="${current.code}">
       <button type="button" class="fvrd-campus__btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select campus — current: ${current.label}">
         <span class="fvrd-campus__code">${current.code}</span>
-        ${CHEV}
+        <span class="fvrd-campus__chev" aria-hidden="true"></span>
       </button>
       <div class="fvrd-campus__menu" role="listbox" aria-label="Campus">
         ${opts}

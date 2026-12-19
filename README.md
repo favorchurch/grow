@@ -9,7 +9,10 @@ view-only, never edit it. WordPress is never modified; these pages are standalon
 
 ## Structure
 
-- `index.html` — the main page (menu + campus selector are CSS-only)
+- `index.html` — the main page (navbar, menu and campus tab come from
+  `nav/fvrd-nav.js`)
+- `nav/fvrd-nav.js` — shared navbar + menu template; its campus tab is a copy
+  of the one on sel.grow.favor.church (MNL / BNE / SEL)
 - `sel.html` — GROW at Seoul "Coming Soon" page with Favor Seoul
   header/footer and a Korean (한국어) translation
 - `css/style.css` — styles
