@@ -28,7 +28,7 @@ Fonts load from Google Fonts (Anton + Inter; Noto Sans KR on the SEL page).
 
 | Tab | URL |
 |---|---|
-| MNL | `https://grow.favor.church` (this site — 404 until DNS/routing is wired) |
+| MNL | `https://favor.church/mnl` |
 | BNE | `https://favor.church/bne/grow` |
 | SEL | `https://favor.church/sel/grow` (the coming-soon page — 404 until wired) |
 
@@ -36,7 +36,7 @@ Fonts load from Google Fonts (Anton + Inter; Noto Sans KR on the SEL page).
 
 - The three **SIGN UP NOW** buttons are placeholders (`href="#"`) until the
   team provides a registration link.
-- **EXPLORE COURSES** scrolls to the three track cards on this page.
+- **EXPLORE COURSES** opens `https://favor.church/courses` in a new tab.
 - The **ASK GROW** chatbot runs entirely in the browser (no external
   services or keys); its answers come from a local knowledge base built
   from the site's content, with a graceful fallback to the FAQ / email.

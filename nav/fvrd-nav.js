@@ -29,7 +29,7 @@
     { code: 'MNL', label: 'MANILA', href: 'https://favor.church/mnl' },
     { code: 'QC', label: 'QUEZON CITY', href: 'https://favor.church/qc', grow: false },
     { code: 'BNE', label: 'BRISBANE', href: 'https://favor.church/bne/grow' },
-    { code: 'SEL', label: 'SEOUL', href: 'https://favor.church/grow/sel' },
+    { code: 'SEL', label: 'SEOUL', href: 'https://favor.church/sel/grow' },
   ];
 
   const MENU = [
@@ -137,10 +137,14 @@
 @media (max-width:767px){
   #fvrd-campus{margin-left:10px!important;padding-left:10px!important}
   #fvrd-campus .fvrd-campus__menu{left:10px}
+  /* phones: the burger alone opens the menu. Same as the live mnl header,
+     whose MENU heading is elementor-hidden-mobile (display:none <=767px) */
+  .fvrd-nav__menu-btn{display:none}
 }
-/* below 400px there is no longer room for logo + tab + MENU side by side:
-   keep 12px between the tab and MENU and let the logo give way — it only
-   shrinks by as much as is missing (not at all from 383px up) */
+/* MENU is hidden on phones (above), so logo + tab + burger fit side by side
+   from 320px up (20px to spare at 320) and the logo keeps its 42px. This
+   only remains a safety net for narrower screens: 12px between brand and
+   burger, and the logo gives way by only as much as is missing */
 @media (max-width:399px){
   .fvrd-nav{gap:12px}
   .fvrd-nav__brand{min-width:0}
