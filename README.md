@@ -28,7 +28,7 @@ Fonts load from Google Fonts (Anton + Inter; Noto Sans KR on the SEL page).
 
 | Tab | URL |
 |---|---|
-| MNL | `https://favor.church/grow` (this site — 404 until DNS/routing is wired) |
+| MNL | `https://favor.church/grow` (this site — redirects to grow.favor.church) |
 | BNE | `https://favor.church/bne/grow` |
 | SEL | `https://favor.church/sel/grow` (the coming-soon page — 404 until wired) |
 
