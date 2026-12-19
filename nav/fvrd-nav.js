@@ -28,7 +28,7 @@
   // home: where the header logo links while this is the current campus (the
   // campus homepage). Without it the logo links to href
   const CAMPUSES = [
-    { code: 'MNL', label: 'MANILA', href: 'https://favor.church/grow', home: 'https://favor.church/mnl' },
+    { code: 'MNL', label: 'MANILA', href: 'https://favor.church/mnl/grow', home: 'https://favor.church/mnl' },
     { code: 'QC', label: 'QUEZON CITY', href: 'https://favor.church/qc', grow: false },
     { code: 'BNE', label: 'BRISBANE', href: 'https://favor.church/bne/grow' },
     { code: 'SEL', label: 'SEOUL', href: 'https://favor.church/sel/grow' },
