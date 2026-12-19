@@ -25,8 +25,10 @@
 
   // grow: false marks a campus without a GROW page — still a valid
   // data-campus, but not offered in the dropdown
+  // home: where the header logo links while this is the current campus (the
+  // campus homepage). Without it the logo links to href
   const CAMPUSES = [
-    { code: 'MNL', label: 'MANILA', href: 'https://favor.church/mnl' },
+    { code: 'MNL', label: 'MANILA', href: 'https://favor.church/grow', home: 'https://favor.church/mnl' },
     { code: 'QC', label: 'QUEZON CITY', href: 'https://favor.church/qc', grow: false },
     { code: 'BNE', label: 'BRISBANE', href: 'https://favor.church/bne/grow' },
     { code: 'SEL', label: 'SEOUL', href: 'https://favor.church/sel/grow' },
@@ -241,7 +243,7 @@
     return `
 <header class="fvrd-nav">
   <div class="fvrd-nav__brand">
-    <a class="fvrd-nav__logo" href="${current.href}">
+    <a class="fvrd-nav__logo" href="${current.home || current.href}">
       <img src="${new URL('assets/logo-manila-white.png', BASE)}" alt="Favor ${current.label.charAt(0) + current.label.slice(1).toLowerCase()} web logo" width="989" height="300">
     </a>
     <div id="fvrd-campus" class="fvrd-campus" data-campus="${current.code}">
